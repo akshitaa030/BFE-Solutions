@@ -1,0 +1,20 @@
+function curry(fn) {
+  // here args length>=fn length alone doesn't work as it might be our args are filled with placeholders
+  // so iterate through args.length if it has placeholder then we'll check if whether they're inside fn.length or not.
+  // 
+  return function curryInner(...args){
+    // if args have no placeholder in first fn.length positions we can do this via slice.
+    // let newTarget = originalTarget.slice(startIndex, endIndex);
+    const complete=args.length>=fn.length && !args.slice(0,fn.length).includes(curry.placeholder);
+    if(complete) return fn(...args);
+    return function(...newArgs){
+    // Replace placeholders in the previously collected arguments
+    // with values from newArgs, one by one.
+    const res = args.map(arg => arg === curry.placeholder && newArgs.length ? newArgs.shift() : arg);
+    // If there are unused values left in newArgs after filling
+    // placeholders, append them to the end so no arguments are lost.
+      return curryInner(...res, ...newArgs);
+    }
+    
+  }
+}
