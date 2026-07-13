@@ -1,0 +1,20 @@
+ //implement curry()
+
+function curry(fn) {
+  // your code here
+  return function curryInner(...args){
+    // base condition : check if args length>= function.length then we'll call our function
+    if(args.length>=fn.length){
+      return fn(...args)
+    }
+    // arrow function is returning a function so it's eg of high order function
+    // arrow function takes new arg and calls curryInner with new arguments thus implementing recurssion.
+    // we can do curryInner.apply(this,[...args,...newArgs]);
+    // .apply calls `fn` immediately and sets the value of `this`
+    // inside `fn` to whatever is passed as the first argument.
+    //
+    // The first argument can be any object, including a function,
+    // because functions are objects in JavaScript.
+    return (...newArgs)=>curryInner(...args, ...newArgs);
+  }
+}
