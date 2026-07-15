@@ -1,0 +1,20 @@
+function flat(arr, depth = 1) {
+  let result=[];
+  // iterate through each element of array to check if it's an array or number
+  for (let i = 0; i < arr.length; i++) {
+    // If empty slot then move to next element
+    if (!(i in arr)) continue;
+    const item = arr[i];
+    if(Array.isArray(item) && depth>0){
+      // flatten recursively
+      const flattened=flat(item, depth-1);
+      // push everything. We used spread so it takes elements of an array 
+      // and not the whole array as one element
+      result.push(...flattened);
+    } else{
+      // push normally
+      result.push(item);
+    }
+  }
+  return result;
+}                                                                                                
